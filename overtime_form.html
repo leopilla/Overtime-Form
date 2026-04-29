@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,system-ui);font-size:14px;color:var(--color-text-primary,#111);background:transparent;padding:1rem;max-width:860px}
+h2{font-size:18px;font-weight:500;margin-bottom:1.5rem}
+.section{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#ddd);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary,#666);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem}
+.header-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.field-label{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:4px}
+.field-value{font-size:14px;font-weight:500;padding:8px 10px;background:var(--color-background-secondary,#f5f5f5);border-radius:6px;border:0.5px solid var(--color-border-tertiary,#ddd)}
+.period-grid{display:flex;gap:10px;align-items:flex-end}
+.period-grid>div{flex:0 0 140px}
+select,input,textarea{width:100%;font-family:inherit;font-size:12px;color:var(--color-text-primary,#111);background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-secondary,#ccc);border-radius:6px;padding:5px 7px;outline:none}
+select:focus,input:focus,textarea:focus{box-shadow:0 0 0 2px var(--color-border-info,#3b82f680)}
+textarea{resize:none;height:28px;padding:4px 7px;line-height:1.3}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font-size:11px;font-weight:500;color:var(--color-text-secondary,#666);text-align:left;padding:6px 5px;border-bottom:0.5px solid var(--color-border-tertiary,#ddd);white-space:nowrap}
+td{padding:3px 4px;border-bottom:0.5px solid var(--color-border-tertiary,#ddd);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary,#f9f9f9)}
+.auto-cell{font-size:12px;font-weight:500;padding:4px 6px;border-radius:5px;text-align:center}
+.ordinary{background:var(--color-background-info,#e6f1fb);color:var(--color-text-info,#185fa5)}
+.special{background:var(--color-background-warning,#faeeda);color:var(--color-text-warning,#854f0b)}
+.total-cell{font-size:12px;font-weight:500;text-align:center;padding:4px 6px}
+.col-day{width:115px}.col-h{width:58px}.col-m{width:66px}.col-ord{width:72px}.col-spec{width:72px}.col-tot{width:72px}.col-just{width:auto}.col-del{width:24px}
+.add-row-btn{font-size:13px;padding:7px 14px;border:0.5px solid var(--color-border-secondary,#ccc);border-radius:6px;background:transparent;cursor:pointer;color:var(--color-text-primary,#111);margin-top:10px}
+.add-row-btn:hover{background:var(--color-background-secondary,#f5f5f5)}
+.remove-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary,#999);font-size:16px;padding:2px 4px;border-radius:4px}
+.remove-btn:hover{color:var(--color-text-danger,#a32d2d);background:var(--color-background-danger,#fcebeb)}
+.summary-grid{display:flex;gap:10px}
+.summary-card{background:var(--color-background-secondary,#f5f5f5);border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.summary-label{font-size:11px;color:var(--color-text-secondary,#666);white-space:nowrap}
+.summary-value{font-size:15px;font-weight:500;white-space:nowrap}
+.summary-value.ord{color:var(--color-text-info,#185fa5)}
+.summary-value.spec{color:var(--color-text-warning,#854f0b)}
+.notes{font-size:12px;color:var(--color-text-secondary,#666);margin-top:1rem;line-height:1.6}
+.submit-row{display:flex;justify-content:flex-end;gap:10px;margin-top:1rem}
+.btn-primary{padding:9px 24px;background:var(--color-background-info,#e6f1fb);color:var(--color-text-info,#185fa5);border:0.5px solid var(--color-border-info,#378add);border-radius:6px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.btn-primary:hover{opacity:0.85}
+</style>
+</head>
+<body>
+<h2>Overtime claim form</h2>
+
+<div class="section">
+  <div class="section-title">Staff information</div>
+  <div class="header-grid">
+    <div><div class="field-label">Full name</div><div class="field-value">Jean-Marc Dupont</div></div>
+    <div><div class="field-label">Division</div><div class="field-value">Finance &amp; Administration</div></div>
+    <div><div class="field-label">Duty station</div><div class="field-value">Brussels</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Claim period</div>
+  <div class="period-grid">
+    <div>
+      <div class="field-label">Month</div>
+      <select id="sel-month">
+        <option value="1">January</option><option value="2">February</option>
+        <option value="3">March</option><option value="4">April</option>
+        <option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option>
+        <option value="9">September</option><option value="10">October</option>
+        <option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+    <div>
+      <div class="field-label">Year</div>
+      <select id="sel-year">
+        <option value="2026" selected>2026</option>
+        <option value="2027">2027</option><option value="2028">2028</option>
+        <option value="2029">2029</option><option value="2030">2030</option>
+        <option value="2031">2031</option><option value="2032">2032</option>
+        <option value="2033">2033</option><option value="2034">2034</option>
+        <option value="2035">2035</option><option value="2036">2036</option>
+        <option value="2037">2037</option><option value="2038">2038</option>
+        <option value="2039">2039</option><option value="2040">2040</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Overtime entries</div>
+  <div class="table-wrap">
+    <table id="ot-table">
+      <thead>
+        <tr>
+          <th class="col-day">Date</th>
+          <th class="col-h">Hours</th>
+          <th class="col-m">Minutes</th>
+          <th class="col-ord">Ordinary OT</th>
+          <th class="col-spec">Special OT</th>
+          <th class="col-tot">Total</th>
+          <th class="col-just">Justification</th>
+          <th class="col-del"></th>
+        </tr>
+      </thead>
+      <tbody id="ot-body"></tbody>
+    </table>
+  </div>
+  <button class="add-row-btn" id="add-btn">+ Add row</button>
+  <p class="notes">
+    <strong>Ordinary overtime</strong> — up to 3 hours in excess of the normal working day (Mon–Sat) and first 3 hours on Saturdays.<br>
+    <strong>Special overtime</strong> — hours beyond 3 hours of ordinary OT, or any time worked on Sundays or public holidays. Counted as double.
+  </p>
+</div>
+
+<div class="section" style="padding:0.9rem 1.25rem">
+  <div class="summary-title section-title">Summary</div>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="summary-label">Ordinary OT</div><div class="summary-value ord" id="total-ord">0h 00m</div></div>
+    <div class="summary-card"><div class="summary-label">Special OT</div><div class="summary-value spec" id="total-spec">0h 00m</div></div>
+    <div class="summary-card"><div class="summary-label">Total submitted</div><div class="summary-value" id="total-all">0h 00m</div></div>
+  </div>
+</div>
+
+<div class="section" style="padding:0.9rem 1.25rem">
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;font-weight:500">
+    <input type="checkbox" id="chk-paid" style="width:15px;height:15px;cursor:pointer;flex-shrink:0">
+    Request monetary compensation for this overtime claim
+  </label>
+  <p style="font-size:11px;color:var(--color-text-secondary,#666);margin-top:6px;margin-left:25px">If unchecked, overtime will be recorded as compensatory time off.</p>
+</div>
+
+<div class="submit-row">
+  <button class="add-row-btn" onclick="clearForm()">Clear form</button>
+  <button class="btn-primary" onclick="submitForm()">Submit claim</button>
+</div>
+
+<div style="margin-top:1.5rem;padding:1rem 1.25rem;border-top:0.5px solid var(--color-border-tertiary,#ddd)">
+  <p style="font-size:11px;font-weight:500;color:var(--color-text-secondary,#666);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Rules &amp; notes</p>
+  <ul style="font-size:12px;color:var(--color-text-secondary,#666);line-height:1.7;padding-left:1.2rem">
+    <li><strong>Ordinary overtime</strong> is incurred when a staff member is required to work up to three hours in excess of the normal working day, and for the first three hours of work on Saturdays.</li>
+    <li><strong>Special overtime</strong> is incurred when a staff member is required to work in excess of three hours of ordinary overtime on any day Monday through Saturday, or at any time on a Sunday or public holiday.</li>
+    <li>Overtime shall be computed in hours and half hours. Any fraction of a half hour will be disregarded.</li>
+    <li>For official travel, any travel time beyond the normal working hours is to be considered as overtime and shall be counted as ordinary overtime.</li>
+    <li>During the summer recess period, compensation rules will apply only when work exceeds eight hours per day.</li>
+    <li>A staff member may not transfer from one calendar year to the next more than 80 hours of compensatory time off.</li>
+    <li>All overtime below 10 hours is regarded as possible to take out as compensatory time off and will normally not be compensated monetarily.</li>
+  </ul>
+</div>
+
+<script>
+var MONTHS=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+var PUBLIC_HOLIDAYS=['2026-01-01','2026-04-03','2026-04-06','2026-05-01','2026-05-14','2026-05-25','2026-07-21','2026-08-17','2026-11-02','2026-11-11','2026-12-25',
+  '2027-01-01','2027-03-26','2027-03-29','2027-05-01','2027-05-06','2027-05-17','2027-07-21','2027-08-16','2027-11-01','2027-11-11','2027-12-25',
+  '2028-01-01','2028-04-14','2028-04-17','2028-05-01','2028-05-25','2028-06-05','2028-07-21','2028-08-15','2028-11-01','2028-11-11','2028-12-25'];
+
+var rowId=0;
+var selMonth=document.getElementById('sel-month');
+var selYear=document.getElementById('sel-year');
+var tbody=document.getElementById('ot-body');
+
+selMonth.value=String(new Date().getMonth()+1);
+
+document.getElementById('add-btn').addEventListener('click',addRow);
+selMonth.addEventListener('change',refreshDaySelects);
+selYear.addEventListener('change',refreshDaySelects);
+
+function getM(){return parseInt(selMonth.value);}
+function getY(){return parseInt(selYear.value);}
+function daysInMonth(m,y){return new Date(y,m,0).getDate();}
+function dateStr(y,m,d){return y+'-'+pad(m)+'-'+pad(d);}
+function pad(n){return String(n).padStart(2,'0');}
+
+function getDayType(y,m,d){
+  var dt=new Date(y,m-1,d);
+  var dow=dt.getDay();
+  var ds=dateStr(y,m,d);
+  if(PUBLIC_HOLIDAYS.indexOf(ds)>-1)return 'holiday';
+  if(dow===0)return 'sunday';
+  if(dow===6)return 'saturday';
+  return 'weekday';
+}
+
+function calcOT(hrs,minsFrac,dayType){
+  var total=hrs+minsFrac;
+  var ord=0,spec=0;
+  if(dayType==='holiday'||dayType==='sunday'){
+    spec=total;
+  } else {
+    ord=Math.min(total,3);
+    spec=Math.max(0,total-3);
+  }
+  return{ord:ord,spec:spec};
+}
+
+function fmtHM(dec){
+  var h=Math.floor(dec);
+  var m=Math.round((dec-h)*60);
+  return h+'h '+pad(m)+'m';
+}
+
+function buildDayOptions(tr){
+  var sel=tr.querySelector('.day-sel');
+  var curVal=sel.value;
+  var m=getM(),y=getY();
+  var days=daysInMonth(m,y);
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  sel.innerHTML='<option value="">— Select day —</option>';
+  for(var d=1;d<=days;d++){
+    var ds=dateStr(y,m,d);
+    var dow=DOW[new Date(y,m-1,d).getDay()];
+    var ph=PUBLIC_HOLIDAYS.indexOf(ds)>-1;
+    var o=document.createElement('option');
+    o.value=String(d);
+    o.textContent=d+' '+MONTHS[m].slice(0,3)+' ('+dow+(ph?' — PH':'')+')';
+    if(curVal===String(d))o.selected=true;
+    sel.appendChild(o);
+  }
+}
+
+function refreshDaySelects(){
+  var rows=tbody.querySelectorAll('tr');
+  for(var i=0;i<rows.length;i++) buildDayOptions(rows[i]);
+  recalcAll();
+}
+
+function addRow(){
+  var id=rowId++;
+  var tr=document.createElement('tr');
+  tr.dataset.id=id;
+  var hOpts='';
+  for(var i=0;i<=24;i++) hOpts+='<option value="'+i+'">'+i+'h</option>';
+  tr.innerHTML=
+    '<td class="col-day"><select class="day-sel"></select></td>'+
+    '<td class="col-h"><select class="hr-sel">'+hOpts+'</select></td>'+
+    '<td class="col-m"><select class="min-sel"><option value="0">0 min</option><option value="30">30 min</option></select></td>'+
+    '<td class="col-ord"><div class="auto-cell ordinary" id="ord-'+id+'">—</div></td>'+
+    '<td class="col-spec"><div class="auto-cell special" id="spec-'+id+'">—</div></td>'+
+    '<td class="col-tot"><div class="total-cell" id="tot-'+id+'">—</div></td>'+
+    '<td class="col-just"><textarea placeholder="Reason…"></textarea></td>'+
+    '<td class="col-del"><button class="remove-btn" data-rid="'+id+'">×</button></td>';
+  tbody.appendChild(tr);
+  buildDayOptions(tr);
+  tr.querySelector('.day-sel').addEventListener('change',function(){recalcRow(tr);});
+  tr.querySelector('.hr-sel').addEventListener('change',function(){recalcRow(tr);});
+  tr.querySelector('.min-sel').addEventListener('change',function(){recalcRow(tr);});
+  tr.querySelector('.remove-btn').addEventListener('click',function(){tr.remove();recalcTotals();});
+}
+
+function recalcRow(tr){
+  var id=tr.dataset.id;
+  var dayVal=tr.querySelector('.day-sel').value;
+  var hrs=parseInt(tr.querySelector('.hr-sel').value)||0;
+  var mins=parseInt(tr.querySelector('.min-sel').value)||0;
+  var ordEl=document.getElementById('ord-'+id);
+  var specEl=document.getElementById('spec-'+id);
+  var totEl=document.getElementById('tot-'+id);
+  if(!dayVal){ordEl.textContent='—';specEl.textContent='—';totEl.textContent='—';recalcTotals();return;}
+  var dayType=getDayType(getY(),getM(),parseInt(dayVal));
+  var res=calcOT(hrs,mins/60,dayType);
+  ordEl.textContent=fmtHM(res.ord);
+  specEl.textContent=fmtHM(res.spec);
+  totEl.textContent=fmtHM(res.ord+res.spec*2);
+  recalcTotals();
+}
+
+function recalcAll(){
+  var rows=tbody.querySelectorAll('tr');
+  for(var i=0;i<rows.length;i++) recalcRow(rows[i]);
+}
+
+function recalcTotals(){
+  var totOrd=0,totSpec=0;
+  var rows=tbody.querySelectorAll('tr');
+  for(var i=0;i<rows.length;i++){
+    var tr=rows[i];
+    var dayVal=tr.querySelector('.day-sel').value;
+    if(!dayVal)continue;
+    var hrs=parseInt(tr.querySelector('.hr-sel').value)||0;
+    var mins=parseInt(tr.querySelector('.min-sel').value)||0;
+    var dayType=getDayType(getY(),getM(),parseInt(dayVal));
+    var res=calcOT(hrs,mins/60,dayType);
+    totOrd+=res.ord;totSpec+=res.spec;
+  }
+  document.getElementById('total-ord').textContent=fmtHM(totOrd);
+  document.getElementById('total-spec').textContent=fmtHM(totSpec);
+  document.getElementById('total-all').textContent=fmtHM(totOrd+totSpec*2);
+}
+
+function clearForm(){tbody.innerHTML='';recalcTotals();}
+
+function submitForm(){
+  var rows=tbody.querySelectorAll('tr');
+  if(!rows.length){alert('Please add at least one overtime entry before submitting.');return;}
+  var valid=true;
+  for(var i=0;i<rows.length;i++){
+    var tr=rows[i];
+    var day=tr.querySelector('.day-sel').value;
+    var hrs=parseInt(tr.querySelector('.hr-sel').value)||0;
+    var mins=parseInt(tr.querySelector('.min-sel').value)||0;
+    if(!day||(!hrs&&!mins))valid=false;
+  }
+  if(!valid){alert('Please ensure all rows have a date and at least some hours recorded.');return;}
+  alert('Claim submitted successfully.\n\nTotal: '+document.getElementById('total-all').textContent+'\n  Ordinary: '+document.getElementById('total-ord').textContent+'\n  Special: '+document.getElementById('total-spec').textContent);
+}
+
+addRow();
+</script>
+</body>
+</html>
